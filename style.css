@@ -1,0 +1,211 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: "Poppins", sans-serif;
+    color: #f8fbff;
+    background:
+        radial-gradient(circle at 20% 12%, rgba(255, 214, 102, 0.32), transparent 28%),
+        radial-gradient(circle at 86% 18%, rgba(77, 208, 225, 0.26), transparent 30%),
+        linear-gradient(145deg, #0f172a 0%, #185a9d 45%, #43cea2 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.5;
+    padding: 24px;
+}
+
+.card {
+    width: min(100%, 420px);
+    min-height: 560px;
+    padding: 28px;
+    overflow: hidden;
+    position: relative;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 28px;
+    background:
+        linear-gradient(160deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.08)),
+        rgba(15, 23, 42, 0.5);
+    box-shadow: 0 28px 70px rgba(7, 18, 36, 0.35);
+    backdrop-filter: blur(22px);
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    right: -72px;
+    top: -72px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.18);
+}
+
+.input-data {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 56px;
+    padding: 0 16px 0 20px;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.92);
+    color: #0f172a;
+    box-shadow: 0 14px 30px rgba(15, 23, 42, 0.16);
+}
+
+.input-data input {
+    width: 100%;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: #0f172a;
+    font: inherit;
+    font-size: 1rem;
+}
+
+.input-data input::placeholder {
+    color: #64748b;
+}
+
+.input-data i {
+    width: 38px;
+    height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    border-radius: 14px;
+    color: #ffffff;
+    background: #f97316;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.input-data i:hover {
+    background: #ea580c;
+    transform: translateY(-1px);
+}
+
+.weather-info {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 330px;
+    padding: 32px 0 24px;
+    text-align: center;
+}
+
+.image {
+    width: 156px;
+    height: 156px;
+    object-fit: contain;
+    margin-bottom: 14px;
+    filter: drop-shadow(0 18px 24px rgba(15, 23, 42, 0.24));
+}
+
+.image[src=""] {
+    display: none;
+}
+
+.temp {
+    font-size: clamp(4rem, 17vw, 6.2rem);
+    font-weight: 700;
+    line-height: 0.95;
+    letter-spacing: 0;
+    text-shadow: 0 8px 28px rgba(15, 23, 42, 0.2);
+}
+
+.city-name {
+    max-width: 100%;
+    margin-top: 14px;
+    font-size: clamp(1.35rem, 6vw, 2rem);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.extra-info {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.humidity-info,
+.windSpeed-info {
+    min-height: 116px;
+    padding: 18px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.16);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.humidity-info i,
+.windSpeed-info i {
+    width: 42px;
+    height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff7ed;
+    font-size: 1.25rem;
+}
+
+.humi-desc,
+.wind-desc {
+    min-width: 0;
+}
+
+.humidity,
+.windSpeed {
+    font-size: 1.28rem;
+    font-weight: 700;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+}
+
+.humi-desc p:last-child,
+.wind-desc p:last-child {
+    margin-top: 4px;
+    color: rgba(248, 251, 255, 0.78);
+    font-size: 0.76rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+@media (max-width: 420px) {
+    body {
+        padding: 16px;
+    }
+
+    .card {
+        min-height: auto;
+        padding: 22px;
+        border-radius: 24px;
+    }
+
+    .weather-info {
+        min-height: 300px;
+    }
+
+    .extra-info {
+        grid-template-columns: 1fr;
+    }
+}
